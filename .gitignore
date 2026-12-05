@@ -1,0 +1,41 @@
+# Dependencies and local package caches
+node_modules/
+.npm/
+
+# Environment and machine-local configuration
+.env
+.env.*
+.envrc
+.npmrc
+.netrc
+
+# Secrets and credentials
+credentials/
+secrets/
+.ssh/
+.aws/
+.config/gh/
+.cloudflared/
+credentials*.json
+secrets*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Logs and temporary files
+logs/
+*.log
+*.log.*
+tmp/
+temp/
+.cache/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Local game data
+/data/

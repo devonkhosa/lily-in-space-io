@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14181d">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="modulepreload" href="./game.mjs">
+  <title>Lily In Space</title>
+</head>
+<body>
+  <main class="arcade" id="arcade">
+    <header class="topbar">
+      <h1>Lily In Space</h1>
+      <div class="toolbar">
+        <button id="pause" type="button" disabled aria-keyshortcuts="P Escape">Pause</button>
+        <button id="mute" type="button" aria-label="Mute sound" aria-pressed="false">Mute</button>
+        <button id="fullscreen" type="button" aria-label="Fullscreen" aria-pressed="false" title="Toggle fullscreen"><span aria-hidden="true">⛶</span></button>
+      </div>
+    </header>
+
+    <section class="cabinet" aria-label="Lily In Space game">
+      <div class="flight-hud">
+        <div class="scoreboard">
+          <div>SCORE <strong id="score">0</strong></div>
+          <div>Treat Treat’s <strong id="treat-score">0</strong></div>
+          <div>BEST <strong id="best">0</strong></div>
+          <div>Best Treat Treat’s <strong id="best-treat-score">0</strong></div>
+        </div>
+        <div class="fuel-gauge">
+          <label for="fuel">Fuel</label>
+          <progress id="fuel" value="1"></progress>
+        </div>
+      </div>
+      <div class="playfield" id="playfield" tabindex="-1">
+        <canvas id="game" width="360" height="246" aria-label="Pixel-art flight course">This game requires HTML5 Canvas.</canvas>
+        <button id="warp" type="button" hidden></button>
+        <div id="fuel-warning" aria-hidden="true" hidden>Low Fuel!</div>
+        <div class="overlay" id="overlay">
+          <div class="panel">
+            <h2 id="screen-title">Lily Dog</h2>
+            <p id="screen-detail">Fly through space as Lily with a rainbow jetpack.</p>
+            <form id="score-form" hidden>
+              <label for="username">Username</label>
+              <div class="score-form-fields">
+                <input id="username" name="username" type="text" minlength="2" maxlength="24" required
+                  autocomplete="nickname" autocapitalize="none" spellcheck="false">
+                <button id="save-score" type="submit">Save run</button>
+              </div>
+              <p id="save-status" role="status"></p>
+            </form>
+            <button type="button" id="action">Start flight</button>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <span><kbd>Space</kbd> / <kbd>↑</kbd> / Click / Tap <b>Flap</b></span>
+        <span><kbd>P</kbd> / <kbd>Esc</kbd> <b>Pause</b></span>
+      </div>
+    </section>
+    <section class="roster" aria-labelledby="roster-title">
+      <h2 id="roster-title">Local leaderboard</h2>
+      <p id="roster-status" role="status">No runs yet. Save a run to join.</p>
+      <table id="roster-table" hidden>
+        <thead>
+          <tr><th scope="col">Rank</th><th scope="col">Username</th><th scope="col">Best Total</th><th scope="col">Best Score</th><th scope="col">Best Treat Treat’s</th></tr>
+        </thead>
+        <tbody id="roster-players"></tbody>
+      </table>
+    </section>
+    <audio id="dog-music" src="./journey-in-space.mp3" loop preload="none"></audio>
+    <p class="music-credit">Lily Dog music: <a href="https://teknoaxe.com/Link_Code_3.php?q=2060">Journey in Space</a> by TeknoAXE · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Volume reduced for the game mix</p>
+    <p class="sr-only" id="status" role="status"></p>
+  </main>
+  <script type="module" src="./game.mjs"></script>
+</body>
+</html>

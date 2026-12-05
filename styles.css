@@ -1,0 +1,211 @@
+@font-face {
+  font-family: 'Star Jedi Hollow';
+  src: url('./fonts/star-jedi-hollow.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Star Jedi';
+  src: url('./fonts/star-jedi.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0020, U+0061-007A;
+}
+:root {
+  color-scheme: dark;
+  font-family: 'Star Jedi', system-ui, sans-serif;
+  text-transform: lowercase;
+  background: #14181d;
+  color: #f2f4f6;
+  --steel: #c7d4e0;
+  --line: #64717f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: radial-gradient(ellipse at 50% 30%, #373f49 0%, #242a32 48%, #14181d 85%);
+}
+.arcade { width: min(100%, 760px); }
+.topbar, .toolbar, .scoreboard, .controls { display: flex; align-items: center; }
+.topbar { justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+h1 {
+  margin: 0;
+  color: #f5d875;
+  font-family: 'Star Jedi Hollow', system-ui, sans-serif;
+  font-size: clamp(17px, 5vw, 34px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.toolbar { gap: 8px; }
+#fullscreen { min-width: 38px; }
+#fullscreen span { font: 20px/1 system-ui, sans-serif; }
+button {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  min-height: 38px;
+  background: #303842;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  text-transform: inherit;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #424e5b; }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible { outline: 2px solid #e5edf5; outline-offset: 3px; }
+.cabinet { background: #232a32; border: 1px solid var(--line); padding: 9px; box-shadow: 0 8px 0 #101317, 0 20px 65px #090c10a0; }
+.scoreboard { justify-content: space-between; gap: 8px; padding: 4px 8px 9px; font-size: 12px; letter-spacing: .05em; color: var(--steel); }
+.scoreboard strong { color: #f4f7fa; font-size: 18px; margin-left: 6px; }
+.fuel-gauge { display: flex; align-items: center; gap: 8px; padding: 0 8px 8px; color: var(--steel); font-size: 11px; }
+#fuel {
+  appearance: none;
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid #74454d;
+  background: #301e27;
+  accent-color: #ee515e;
+}
+#fuel::-webkit-progress-bar { background: #301e27; }
+#fuel::-webkit-progress-value { background: #ee515e; }
+#fuel::-moz-progress-bar { background: #ee515e; }
+#fuel.low-fuel { border-color: #ffb5bc; box-shadow: 0 0 7px #ee515e; }
+.playfield { position: relative; display: grid; border: 2px solid #12171d; touch-action: manipulation; }
+canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.playfield > canvas, .overlay { grid-area: 1 / 1; min-width: 0; }
+.playfield > canvas { align-self: center; }
+#warp {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  background: #342c52;
+  border-color: #dbc9ff;
+  color: #f2eaff;
+  box-shadow: 0 0 10px #c6a0ff, 0 0 25px #8655e8b8, inset 0 0 10px #a880ff57;
+}
+#warp:hover { background: #4c3c71; }
+#fuel-warning {
+  position: absolute;
+  top: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  color: #ff5265;
+  text-shadow: 0 2px #421924, 0 0 12px #f6445e;
+  font-size: clamp(16px, 4vw, 27px);
+  white-space: nowrap;
+  pointer-events: none;
+}
+#fuel-warning:not(.empty-fuel) { animation: fuel-warning-flash .85s ease-in-out infinite alternate; }
+@keyframes fuel-warning-flash {
+  from { opacity: 1; }
+  to { opacity: .28; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #fuel-warning:not(.empty-fuel) { animation: none; }
+}
+.overlay { position: relative; display: grid; place-items: center; background: #10161d38; }
+.overlay[hidden] { display: none; }
+.panel {
+  text-align: center;
+  background: #242b34;
+  border: 2px solid #8796a5;
+  padding: clamp(12px, 3.1vw, 26px) clamp(14px, 4vw, 34px);
+  box-shadow: 5px 5px 0 #10151c9e, inset 0 0 0 3px #37424d;
+  margin: 6px;
+}
+h2 { margin: 0; font-size: clamp(20px, 5vw, 36px); font-weight: 400; }
+.panel p { margin: 6px 0 14px; font-size: clamp(12px, 2.6vw, 15px); color: #d6dee7; }
+#score-form { max-width: 310px; margin: 0 auto 8px; font-size: 12px; text-align: left; }
+.score-form-fields { display: flex; gap: 5px; margin-top: 4px; }
+#username {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--line);
+  background: #171d24;
+  color: inherit;
+  padding: 6px 8px;
+  font: 16px system-ui, sans-serif;
+}
+#save-score { flex-shrink: 0; }
+#save-status { margin: 5px 0 0; }
+#save-status:empty { display: none; }
+.roster { margin-top: 18px; padding: 12px; background: #232a32; border: 1px solid var(--line); }
+.roster h2 { font-size: 19px; }
+.roster p { margin: 8px 0 0; color: var(--steel); font-size: 12px; }
+.roster table { width: 100%; margin-top: 8px; border-collapse: collapse; table-layout: fixed; font-size: clamp(9px, 2.4vw, 13px); }
+.roster th, .roster td { padding: 5px 3px; text-align: center; border-bottom: 1px solid var(--line); }
+.roster th:first-child { width: 12%; }
+.roster th:nth-child(2) { width: 33%; }
+.roster td:nth-child(2) { overflow-wrap: anywhere; text-align: left; text-transform: none; font-family: system-ui, sans-serif; }
+@media (max-width: 560px) {
+  .scoreboard { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; text-align: center; padding-inline: 0; font-size: 10px; letter-spacing: 0; }
+  .scoreboard strong { display: block; margin-left: 0; }
+}
+@media (max-width: 400px) {
+  .panel { padding-block: 8px; }
+}
+#action { background: #cad5e0; color: #1d242c; border: 1px solid #eef3f8; padding-inline: 18px; box-shadow: 0 3px #687786; }
+#action:hover { background: #e5edf5; }
+.controls { flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; color: #bac5d0; font-size: 12px; padding: 10px 8px 3px; }
+.controls b { color: var(--steel); margin-left: 4px; }
+.music-credit { margin: 16px 0 0; color: #bac5d0; font-size: 12px; }
+.music-credit a { color: inherit; }
+kbd { display: inline-block; font-family: inherit; background: #303a45; border: 1px solid var(--line); padding: 2px 5px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 400px) {
+  body {
+    padding-left: max(9px, env(safe-area-inset-left));
+    padding-right: max(9px, env(safe-area-inset-right));
+  }
+  .cabinet { padding: 5px; }
+  .toolbar { gap: 4px; }
+}
+@media (pointer: coarse) {
+  button { min-width: 44px; min-height: 44px; }
+  .playfield > canvas { touch-action: none; }
+}
+@media (orientation: landscape) and (max-height: 620px) {
+  body {
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .arcade {
+    width: min(100%, max(360px, calc((100vh - 145px) * 1.46)));
+    width: min(100%, max(360px, calc((100dvh - 145px) * 1.46)));
+  }
+  .panel { padding-block: 8px; }
+  h2 { font-size: clamp(20px, 6dvh, 28px); }
+}
+
+body:has(.arcade.expanded) { overflow: hidden; }
+
+.arcade:is(.expanded, :fullscreen) {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: max(6px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: #14181d;
+  z-index: 1;
+}
+
+.arcade:is(:fullscreen, .expanded) .topbar { margin-bottom: 6px; }
+.arcade:is(:fullscreen, .expanded) .cabinet {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.arcade:is(:fullscreen, .expanded) .playfield { display: block; background: #0b1019; }
+.arcade:is(:fullscreen, .expanded) canvas { height: 100%; object-fit: contain; }
+.arcade:is(:fullscreen, .expanded) .overlay { position: absolute; inset: 0; overflow: auto; align-items: safe center; }
+.arcade:is(:fullscreen, .expanded) :is(.music-credit, .roster) { display: none; }
